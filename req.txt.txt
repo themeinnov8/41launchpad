@@ -1,0 +1,593 @@
+# 41Foundry — "Why AI-Native" Page: Interactive Hero Spec
+
+**Purpose of this document:** a precise, implementation-ready spec for the hero section that sits at the top of every profession-specific "Why AI-Native" page (Manufacturing, Interior Design, Chartered Accountants, Marketing Agencies). Written to be handed to GitHub Copilot or any developer with no additional context needed.
+
+---
+
+## 1. What we're building
+
+A two-column hero section. **Left column**: the pitch — a short, punchy headline and one-line subhead specific to that profession. **Right column**: an interactive, lightweight 3D scene specific to that profession that the visitor can rotate/drag with their mouse or finger.
+
+This hero sits at the very top of each profession page, above any other content (the existing "what's changing," "before/after," etc. sections from the current site stay below it, unchanged).
+
+```
+┌─────────────────────────────────────────────────────────┐
+│  NAV (existing site header — unchanged)                  │
+├──────────────────────────┬────────────────────────────────┤
+│                          │                              │
+│   LEFT: Pitch column     │   RIGHT: 3D interactive      │
+│   (text, ~40% width)     │   scene (~60% width)         │
+│                          │                              │
+└──────────────────────────┴────────────────────────────────┘
+```
+
+On mobile (below 880px), this stacks vertically: pitch on top, 3D scene below, full width.
+
+---
+
+## 2. Global design direction (applies to all 4 pages)
+
+### 2.1 Theme: light, not dark
+
+This reverses the dark "foundry" theme used elsewhere in the existing site. The hero section (and only the hero section needs to follow this — the rest of the page below it can keep its existing dark theme, OR if you're rebuilding the whole page light, see section 6).
+
+| Token | Value | Use |
+|---|---|---|
+| `--bg-page` | `#FAF8F3` | Page background — warm off-white, not pure white |
+| `--bg-card` | `#FFFFFF` | Card surfaces |
+| `--ink` | `#1A1814` | Primary text |
+| `--ink-dim` | `#6B6358` | Secondary text |
+| `--ink-faint` | `#A39B8C` | Tertiary text, captions |
+| `--line` | `#E8E2D5` | Hairline borders |
+| `--accent` | profession-specific, see section 4 | CTA buttons, highlight words |
+
+### 2.2 Typography
+
+- **Display/headline face:** a serif with character — `Fraunces` (Google Fonts) at weight 600–800, used for the headline only.
+- **Body face:** `Inter Tight` or `Inter`, weight 400–500.
+- **No more than 2 font families on the page.**
+
+### 2.3 Text budget — hard limit
+
+This is the most important instruction in this spec. **Every page in the existing site has too much text.** The new hero must be sparse:
+
+- Headline: **maximum 12 words**
+- Subhead: **maximum 18 words**
+- One CTA button, max 4 words on the button label
+- **No paragraph of explanation in the hero.** If you want to explain more, that goes in the sections below the hero (which already exist on the site) — not here.
+
+### 2.4 Card-based layout reference
+
+Visual reference: [checkvibe.dev](https://checkvibe.dev) and [foundora.co](https://foundora.co) — both use light backgrounds, generous whitespace, rounded-corner cards with thin borders (no heavy shadows), and a hero that leads with one large visual rather than walls of text. Match that restraint: flat surfaces, 1px borders, no gradients, no glow effects, no drop shadows beyond a very subtle 1-2px ambient shadow on cards if used at all.
+
+---
+
+## 3. Layout specification
+
+### 3.1 Container
+
+```css
+.hero-section {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;  /* left narrower, right (3D) wider */
+  gap: 48px;
+  align-items: center;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 64px 32px 80px;
+  background: var(--bg-page);
+}
+
+@media (max-width: 880px) {
+  .hero-section {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 40px 20px 56px;
+  }
+}
+```
+
+### 3.2 Left column — the pitch
+
+```
+[ small label/eyebrow ]
+[ Headline — large serif, 2-3 lines max ]
+[ Subhead — one line, muted color ]
+[ CTA button ]
+[ optional: 2-3 tiny stat chips in a row ]
+```
+
+```css
+.hero-pitch-eyebrow {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+
+.hero-pitch-headline {
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: clamp(32px, 4.2vw, 52px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+
+.hero-pitch-headline em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.hero-pitch-subhead {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--ink-dim);
+  max-width: 420px;
+  margin-bottom: 28px;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 24px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+```
+
+**Exact copy per profession** — use these verbatim, do not paraphrase or lengthen:
+
+| Profession | Eyebrow | Headline | Subhead | CTA |
+|---|---|---|---|---|
+| Manufacturing | For manufacturing plants | Your next order depends on this. | The plants moving to AI now win the next decade of orders. | See the program |
+| Interior Design | For design studios | Show clients the room before it exists. | Studios using AI win more pitches, faster. | See the program |
+| Chartered Accountants | For CA practices | More clients. Same team. | AI handles the busy work — your team handles the judgment calls. | See the program |
+| Marketing Agencies | For marketing agencies | Ten ad versions. One hour. | Agencies using AI deliver more, without growing headcount. | See the program |
+
+### 3.3 Right column — the 3D scene container
+
+```css
+.hero-3d-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3.4;
+  border-radius: 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  cursor: grab;
+}
+
+.hero-3d-stage:active {
+  cursor: grabbing;
+}
+
+.hero-3d-stage canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.hero-3d-hint {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 12px;
+  color: var(--ink-faint);
+  background: rgba(255,255,255,0.85);
+  padding: 6px 14px;
+  border-radius: 100px;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+```
+
+The "drag to rotate" hint label fades out after the user's first interaction (3 seconds of no movement, or first drag event — whichever comes first). Use a simple opacity transition, `transition: opacity 0.4s ease`, then `display: none` after fade completes.
+
+---
+
+## 4. Per-profession 3D scene spec
+
+**Technology: Three.js (r150+), loaded via CDN.** This is the right tool — lightweight, huge community, works great for simple rotatable product-style scenes without a full game engine. Do not use Spline, Babylon.js, or react-three-fiber — keep this dependency-light since it's a marketing page, not an app.
+
+```html
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r150/three.min.js"></script>
+```
+
+Add OrbitControls for drag-to-rotate:
+```html
+<script src="https://cdn.jsdelivr.net/npm/three@0.150.0/examples/js/controls/OrbitControls.js"></script>
+```
+
+### 4.1 Shared 3D scene setup (all 4 pages use this base)
+
+```javascript
+// Base scene setup — reuse across all 4 profession pages
+function createHeroScene(containerEl, accentColorHex) {
+  const scene = new THREE.Scene();
+  scene.background = null; // transparent, shows --bg-card behind
+
+  const camera = new THREE.PerspectiveCamera(
+    40,
+    containerEl.clientWidth / containerEl.clientHeight,
+    0.1,
+    100
+  );
+  camera.position.set(4, 3, 6);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setSize(containerEl.clientWidth, containerEl.clientHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  containerEl.appendChild(renderer.domElement);
+
+  // Lighting — soft, neutral, daylight-like (this is a LIGHT theme scene)
+  const ambient = new THREE.AmbientLight(0xffffff, 0.7);
+  scene.add(ambient);
+
+  const keyLight = new THREE.DirectionalLight(0xffffff, 0.9);
+  keyLight.position.set(5, 8, 5);
+  scene.add(keyLight);
+
+  const fillLight = new THREE.DirectionalLight(0xfff4e8, 0.4);
+  fillLight.position.set(-5, 2, -3);
+  scene.add(fillLight);
+
+  // Controls — drag to orbit, no zoom (keep it simple), auto-rotate when idle
+  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableZoom = false;
+  controls.enablePan = false;
+  controls.autoRotate = true;
+  controls.autoRotateSpeed = 1.2;
+  controls.minPolarAngle = Math.PI / 3.2;
+  controls.maxPolarAngle = Math.PI / 1.8;
+
+  // Stop auto-rotate on first user drag, never resume
+  controls.addEventListener('start', () => { controls.autoRotate = false; });
+
+  function onResize() {
+    const w = containerEl.clientWidth, h = containerEl.clientHeight;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+  }
+  window.addEventListener('resize', onResize);
+
+  function animate() {
+    requestAnimationFrame(animate);
+    controls.update();
+    renderer.render(scene, camera);
+  }
+  animate();
+
+  return { scene, camera, renderer, controls };
+}
+```
+
+### 4.2 Manufacturing — rotatable machined metal part + scan overlay
+
+**Visual concept:** A single, stylized mechanical/machined part (think a CNC-turned shaft collar or a simplified engine bracket) made of brushed-metal-looking material, floating and slowly rotating. A thin animated "scan line" sweeps across it top to bottom on a loop, with small glowing dot markers that appear briefly at 2-3 points on the part (suggesting AI quality inspection / defect detection) — these dots pulse once then fade.
+
+**Why this concept:** directly visualizes the "AI quality inspection" and "AI-native manufacturing" narrative already in the page copy below the hero, without needing any text inside the 3D scene itself.
+
+```javascript
+function buildManufacturingScene(scene) {
+  const accentColor = 0xE8622C; // coral/molten accent
+
+  // Stylized machined part: torus + cylinder combo standing in for a bracket/collar
+  const group = new THREE.Group();
+
+  const metalMaterial = new THREE.MeshStandardMaterial({
+    color: 0xC8CDD2,
+    metalness: 0.85,
+    roughness: 0.3,
+  });
+
+  const ring = new THREE.Mesh(
+    new THREE.TorusGeometry(1.3, 0.35, 32, 64),
+    metalMaterial
+  );
+  group.add(ring);
+
+  const coreCylinder = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.5, 0.5, 2.4, 32),
+    metalMaterial
+  );
+  coreCylinder.rotation.x = Math.PI / 2;
+  group.add(coreCylinder);
+
+  // 4 bolt-hole details around the ring for visual interest
+  for (let i = 0; i < 4; i++) {
+    const angle = (i / 4) * Math.PI * 2;
+    const bolt = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.12, 0.12, 0.4, 16),
+      new THREE.MeshStandardMaterial({ color: 0x3A3A3A, metalness: 0.6, roughness: 0.5 })
+    );
+    bolt.position.set(Math.cos(angle) * 1.3, Math.sin(angle) * 1.3, 0);
+    bolt.rotation.x = Math.PI / 2;
+    group.add(bolt);
+  }
+
+  scene.add(group);
+
+  // Scan line — a thin plane that sweeps vertically through the part on a loop
+  const scanLine = new THREE.Mesh(
+    new THREE.PlaneGeometry(3.2, 0.04),
+    new THREE.MeshBasicMaterial({ color: accentColor, transparent: true, opacity: 0.8 })
+  );
+  scene.add(scanLine);
+
+  // Defect-marker dots — small glowing spheres that pulse at fixed points then fade,
+  // looping every ~6 seconds to suggest "AI catching something"
+  const markerPositions = [
+    new THREE.Vector3(0.9, 0.6, 0.4),
+    new THREE.Vector3(-0.7, -0.3, 0.5),
+  ];
+  const markers = markerPositions.map(pos => {
+    const dot = new THREE.Mesh(
+      new THREE.SphereGeometry(0.06, 16, 16),
+      new THREE.MeshBasicMaterial({ color: accentColor, transparent: true, opacity: 0 })
+    );
+    dot.position.copy(pos);
+    scene.add(dot);
+    return dot;
+  });
+
+  return { group, scanLine, markers };
+}
+
+// Animation loop additions (call inside main animate() loop, pass elapsed time)
+function animateManufacturingScene(elements, t) {
+  const { group, scanLine, markers } = elements;
+  group.rotation.y = t * 0.15; // slow base rotation independent of OrbitControls drag
+
+  // Scan line sweeps from y=-1.6 to y=1.6 every 4 seconds, loops
+  const scanCycle = (t % 4) / 4;
+  scanLine.position.y = -1.6 + scanCycle * 3.2;
+
+  // Markers pulse in/out on a 6-second loop, staggered
+  markers.forEach((dot, i) => {
+    const cycle = ((t + i * 2) % 6) / 6;
+    dot.material.opacity = cycle < 0.15 ? cycle / 0.15 : (cycle < 0.3 ? 1 - (cycle - 0.15) / 0.15 : 0);
+  });
+}
+```
+
+### 4.3 Interior Design — rotatable miniature room / dollhouse cutaway
+
+**Visual concept:** A simplified, low-poly "dollhouse cutaway" of a single living-room corner — floor, two walls, a sofa, a coffee table, a floor lamp, a piece of wall art. Soft warm-toned materials (not photoreal — flat-shaded, stylized, like a high-end architectural model). The whole room sits inside an open-top box so it reads as a cutaway model.
+
+**Why this concept:** matches the "show the room before it exists" headline and the visualization/rendering narrative in the page copy below.
+
+```javascript
+function buildInteriorDesignScene(scene) {
+  const group = new THREE.Group();
+
+  const floorMat = new THREE.MeshStandardMaterial({ color: 0xD8C4A8, roughness: 0.8 });
+  const wallMat = new THREE.MeshStandardMaterial({ color: 0xF2ECE0, roughness: 0.9 });
+  const sofaMat = new THREE.MeshStandardMaterial({ color: 0x8C7A6B, roughness: 0.7 });
+  const woodMat = new THREE.MeshStandardMaterial({ color: 0x6B5544, roughness: 0.6 });
+  const accentMat = new THREE.MeshStandardMaterial({ color: 0xE8622C, roughness: 0.5 });
+
+  // Floor
+  const floor = new THREE.Mesh(new THREE.BoxGeometry(4, 0.15, 4), floorMat);
+  floor.position.y = -1;
+  group.add(floor);
+
+  // Back wall
+  const backWall = new THREE.Mesh(new THREE.BoxGeometry(4, 2.4, 0.1), wallMat);
+  backWall.position.set(0, 0.2, -2);
+  group.add(backWall);
+
+  // Side wall
+  const sideWall = new THREE.Mesh(new THREE.BoxGeometry(0.1, 2.4, 4), wallMat);
+  sideWall.position.set(-2, 0.2, 0);
+  group.add(sideWall);
+
+  // Sofa — two stacked boxes (seat + back)
+  const sofaSeat = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.4, 0.7), sofaMat);
+  sofaSeat.position.set(0.3, -0.6, -1.2);
+  group.add(sofaSeat);
+  const sofaBack = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.5, 0.18), sofaMat);
+  sofaBack.position.set(0.3, -0.25, -1.5);
+  group.add(sofaBack);
+
+  // Coffee table
+  const table = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 0.3, 24), woodMat);
+  table.position.set(0.3, -0.75, -0.2);
+  group.add(table);
+
+  // Floor lamp — thin cylinder + cone shade
+  const lampPole = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.4, 12), new THREE.MeshStandardMaterial({ color: 0x333333 }));
+  lampPole.position.set(-1.3, -0.3, -1.5);
+  group.add(lampPole);
+  const lampShade = new THREE.Mesh(new THREE.ConeGeometry(0.25, 0.3, 16), new THREE.MeshStandardMaterial({ color: 0xF5E6C8, emissive: 0xF5E6C8, emissiveIntensity: 0.3 }));
+  lampShade.position.set(-1.3, 0.5, -1.5);
+  group.add(lampShade);
+
+  // Wall art — flat plane with accent color, on back wall
+  const art = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.8), accentMat);
+  art.position.set(1.1, 0.5, -1.94);
+  group.add(art);
+
+  scene.add(group);
+  return { group };
+}
+
+function animateInteriorDesignScene(elements, t) {
+  elements.group.rotation.y = t * 0.12;
+}
+```
+
+### 4.4 Chartered Accountants — rotatable stack of documents transforming into a clean dashboard
+
+**Visual concept:** A small stack of slightly messy, overlapping flat "paper" planes (representing invoices/receipts) on one side, with a thin animated line/arrow connecting to a clean floating "dashboard card" (a flat rounded rectangle with a few simple bar-chart shapes on it) on the other side. Both sit on a slowly rotating base. This is the most abstract of the four scenes — keep it extremely simple, more icon-like than literal.
+
+```javascript
+function buildCAScene(scene) {
+  const group = new THREE.Group();
+
+  const paperMat = new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.9, side: THREE.DoubleSide });
+  const lineMat = new THREE.MeshStandardMaterial({ color: 0xC4BCA8, roughness: 0.9 });
+  const dashboardMat = new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.6, side: THREE.DoubleSide });
+  const barMat = new THREE.MeshStandardMaterial({ color: 0x6B9BD1 });
+  const accentBarMat = new THREE.MeshStandardMaterial({ color: 0xE8622C });
+
+  // Messy paper stack — 5 slightly offset/rotated planes
+  for (let i = 0; i < 5; i++) {
+    const paper = new THREE.Mesh(new THREE.PlaneGeometry(1, 1.3), paperMat);
+    paper.position.set(-1.6 + i * 0.04, -i * 0.03, i * 0.04);
+    paper.rotation.z = (Math.random() - 0.5) * 0.15;
+    // 3 thin "text lines" per paper as flat dark strips
+    for (let l = 0; l < 3; l++) {
+      const lineStrip = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.04), lineMat);
+      lineStrip.position.set(0, 0.4 - l * 0.25, 0.001);
+      paper.add(lineStrip);
+    }
+    group.add(paper);
+  }
+
+  // Dashboard card on the right
+  const dashboard = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.6), dashboardMat);
+  dashboard.position.set(1.6, 0, 0);
+  group.add(dashboard);
+
+  // 4 simple bars on the dashboard, varying height, one accent-colored
+  const barHeights = [0.4, 0.7, 0.5, 0.9];
+  barHeights.forEach((h, i) => {
+    const bar = new THREE.Mesh(
+      new THREE.BoxGeometry(0.18, h, 0.02),
+      i === 3 ? accentBarMat : barMat
+    );
+    bar.position.set(1.6 + (-0.45 + i * 0.3), -0.6 + h / 2, 0.02);
+    group.add(bar);
+  });
+
+  scene.add(group);
+  return { group };
+}
+
+function animateCAScene(elements, t) {
+  elements.group.rotation.y = t * 0.13;
+}
+```
+
+### 4.5 Marketing Agencies — rotatable grid of floating ad-card variations
+
+**Visual concept:** A 3×3 (or similar) grid of small flat rounded-rectangle "cards" floating in a loose cluster, each a slightly different size/color, suggesting multiple ad creative variations. One card in the middle is larger and accent-colored to suggest "the winning variation." Cards gently bob up and down independently (sine wave offsets), in addition to the whole cluster slowly rotating.
+
+```javascript
+function buildMarketingScene(scene) {
+  const group = new THREE.Group();
+  const cardColors = [0xF5F0E8, 0xEDE6D8, 0xF5F0E8, 0xEDE6D8, 0xE8622C, 0xEDE6D8, 0xF5F0E8, 0xEDE6D8, 0xF5F0E8];
+
+  const cards = [];
+  let i = 0;
+  for (let row = -1; row <= 1; row++) {
+    for (let col = -1; col <= 1; col++) {
+      const isCenter = row === 0 && col === 0;
+      const size = isCenter ? 0.9 : 0.65;
+      const card = new THREE.Mesh(
+        new THREE.BoxGeometry(size, size * 1.25, 0.04),
+        new THREE.MeshStandardMaterial({ color: cardColors[i], roughness: 0.7 })
+      );
+      card.position.set(col * 1.1, row * 1.1, isCenter ? 0.3 : 0);
+      card.userData.baseY = row * 1.1;
+      card.userData.bobOffset = Math.random() * Math.PI * 2;
+      group.add(card);
+      cards.push(card);
+      i++;
+    }
+  }
+
+  scene.add(group);
+  return { group, cards };
+}
+
+function animateMarketingScene(elements, t) {
+  elements.group.rotation.y = t * 0.1;
+  elements.cards.forEach(card => {
+    card.position.y = card.userData.baseY + Math.sin(t * 1.5 + card.userData.bobOffset) * 0.06;
+  });
+}
+```
+
+### 4.6 Accent colors per page (used in 3D scene + CSS `--accent`)
+
+| Profession | `--accent` hex | Used for |
+|---|---|---|
+| Manufacturing | `#E8622C` (molten orange) | scan line, defect markers, CTA button |
+| Interior Design | `#C97B4A` (warm terracotta) | wall art accent, CTA button |
+| Chartered Accountants | `#6B9BD1` (steady blue) | accent bar, CTA button |
+| Marketing Agencies | `#E8622C` (molten orange) | center card, CTA button |
+
+---
+
+## 5. Performance & fallback requirements
+
+1. **Lazy-load the 3D scene.** Don't initialize Three.js until the hero section is within ~200px of entering the viewport (use `IntersectionObserver`). Below-the-fold cost should be zero.
+2. **Pause rendering when off-screen.** If the user scrolls past the hero, stop the `requestAnimationFrame` loop. Resume if they scroll back up. This matters because `autoRotate` runs forever otherwise.
+3. **Static image fallback.** If `WebGL` is unavailable (check via a simple canvas context test) or `prefers-reduced-motion: reduce` is set, render a static flat illustration (a simple SVG or PNG) in the same container instead of the 3D canvas, with no rotation hint shown.
+4. **Mobile touch.** OrbitControls supports touch drag out of the box — no extra work needed, but test that single-finger drag rotates and doesn't conflict with page vertical scroll. If it does, constrain rotation to horizontal-only on touch devices (`controls.minPolarAngle = controls.maxPolarAngle = Math.PI / 2.4` on touch, fixed instead of a range).
+5. **Bundle size budget.** Three.js core + OrbitControls only — no loaders, no postprocessing, no extra geometry libraries. Target under 150KB gzipped for the 3D-related JS.
+
+---
+
+## 6. File/component structure recommendation
+
+Suggested structure if building this as a component-based site (React, Vue, or plain JS — adjust naming to match the existing 41Foundry codebase conventions):
+
+```
+/components
+  /hero-3d
+    HeroSection.jsx           — shared layout wrapper (grid, pitch column, stage column)
+    SceneManufacturing.js     — buildManufacturingScene + animate function
+    SceneInteriorDesign.js
+    SceneCA.js
+    SceneMarketing.js
+    sceneBase.js              — createHeroScene shared setup (lighting, camera, controls, resize)
+    heroCopy.json              — the eyebrow/headline/subhead/CTA table from section 3.2
+```
+
+Each profession page imports `HeroSection` and passes a `profession` prop (`"manufacturing" | "interior-design" | "ca" | "marketing"`), which selects the right scene-builder function and the right copy from `heroCopy.json`. This keeps the 4 pages from duplicating the entire layout.
+
+---
+
+## 7. What does NOT change
+
+- The existing sections below the hero on each profession page (what's changing / before-after / task grid / evidence band / program tie-in) stay as they are — same dark theme, same content, same structure. **Only the new hero section above them is light-themed with the 3D scene.**
+
+  *(If full-page light theme is wanted instead of just the hero, that's a separate, larger restyle — flag this back explicitly before starting, since it touches every page in the site, not just the hero.)*
+- The site's overall navigation, footer, and the three program pages (Founder's Day / Leader's Track / Builder's Path) are untouched by this spec.
+
+---
+
+## 8. Acceptance checklist
+
+- [ ] Hero renders as 2-column grid on desktop, stacked on mobile (<880px)
+- [ ] Headline/subhead copy matches section 3.2 exactly, no additions
+- [ ] 3D scene loads only when hero is near viewport (IntersectionObserver)
+- [ ] Scene auto-rotates until first user drag, then stays user-controlled
+- [ ] Drag-to-rotate works via mouse and single-finger touch
+- [ ] "Drag to rotate" hint fades out after first interaction or 3s
+- [ ] Animation loop pauses when hero scrolls out of view
+- [ ] Static fallback shown when WebGL unavailable or reduced-motion is set
+- [ ] All 4 profession pages use the same shared layout/lighting code, only the scene-builder function and accent color differ
+- [ ] No console errors, no memory leak on repeated mount/unmount (dispose geometries/materials on cleanup)

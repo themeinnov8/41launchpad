@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>41 Launchpad — The AI Forge for Executive Transformation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;0,9..144,900;1,9..144,500&family=Inter+Tight:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0b0a09;
+  --bg-2: #141210;
+  --bg-3: #1d1a17;
+  --bg-4: #262220;
+  --ink: #f2ece2;
+  --ink-dim: #a89a87;
+  --ink-faint: #6b6055;
+  --line: #2c2723;
+  --line-bright: #4a4038;
+
+  /* Metal palette - molten steel / forge fire */
+  --niobium: #6b9bd1;     /* element 41 blue-grey metal */
+  --niobium-soft: #8fb4dc;
+  --molten: #e8622c;       /* forge fire orange */
+  --molten-soft: #ff7e4d;
+  --ember: #b8451e;
+  --steel: #8a8478;
+
+  /* Program palettes */
+  --gold: #d4a017;
+  --sapphire: #4a7fb8;
+  --coral: #e85a3c;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter Tight', sans-serif;
+  line-height: 1.5;
+  font-size: 15px;
+  background-image:
+    radial-gradient(circle at 8% 0%, rgba(232, 98, 44, 0.05) 0%, transparent 35%),
+    radial-gradient(circle at 95% 25%, rgba(107, 155, 209, 0.04) 0%, transparent 40%),
+    radial-gradient(circle at 50% 95%, rgba(232, 98, 44, 0.03) 0%, transparent 45%);
+}
+
+.container { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+
+/* MASTHEAD */
+.masthead {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line-bright);
+  position: sticky; top: 0; background: rgba(11, 10, 9, 0.95);
+  backdrop-filter: blur(12px); z-index: 100;
+}
+.masthead-row { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+.brand {
+  font-family: 'Fraunces', serif;
+  font-weight: 800; font-size: 22px; letter-spacing: -0.02em;
+  display: flex; align-items: center; gap: 10px;
+}
+.brand .mark {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700; font-size: 22px;
+  color: var(--molten);
+  letter-spacing: -0.05em;
+}
+.brand .tagline {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em;
+  color: var(--ink-faint); font-weight: 400;
+  border-left: 1px solid var(--line-bright);
+  padding-left: 12px;
+}
+.nav { display: flex; gap: 28px; font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; }
+.nav a { color: var(--ink-dim); text-decoration: none; }
+.nav .cta { background: var(--molten); color: var(--bg); padding: 8px 16px; font-weight: 600; }
+
+/* HERO */
+.hero { padding: 88px 0 64px; border-bottom: 1px solid var(--line); position: relative; overflow: hidden; }
+.hero::before {
+  content: '41';
+  position: absolute; top: -40px; right: -20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700; font-size: 420px;
+  color: rgba(232, 98, 44, 0.04);
+  letter-spacing: -0.08em;
+  line-height: 1;
+  pointer-events: none;
+  z-index: 0;
+}
+.hero-kicker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.22em;
+  color: var(--molten); margin-bottom: 28px;
+  position: relative; z-index: 1;
+}
+.hero h1 {
+  font-family: 'Fraunces', serif;
+  font-weight: 900; font-size: clamp(46px, 7vw, 96px);
+  line-height: 0.93; letter-spacing: -0.035em;
+  margin-bottom: 28px; max-width: 1100px;
+  position: relative; z-index: 1;
+}
+.hero h1 .ital { font-style: italic; font-weight: 600; color: var(--molten); }
+.hero-deck {
+  font-family: 'Fraunces', serif;
+  font-weight: 300; font-style: italic;
+  font-size: clamp(19px, 2vw, 24px); line-height: 1.45;
+  color: var(--ink-dim); max-width: 760px; margin-bottom: 48px;
+  position: relative; z-index: 1;
+}
+
+.element-card {
+  display: inline-flex; align-items: center; gap: 20px;
+  background: var(--bg-3); border: 1px solid var(--line-bright);
+  padding: 18px 28px; margin-bottom: 48px;
+  position: relative; z-index: 1;
+}
+.element-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--niobium-soft);
+  text-align: center;
+}
+.element-symbol {
+  font-family: 'Fraunces', serif;
+  font-weight: 800; font-size: 42px;
+  color: var(--ink); line-height: 1;
+}
+.element-name {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--ink-faint); margin-top: 2px;
+}
+.element-divider { width: 1px; height: 40px; background: var(--line-bright); }
+.element-desc {
+  font-family: 'Fraunces', serif; font-style: italic;
+  font-size: 14px; color: var(--ink-dim); max-width: 320px; line-height: 1.4;
+}
+
+.hero-stats {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  position: relative; z-index: 1;
+}
+.hero-stat { padding: 24px 24px 24px 0; border-right: 1px solid var(--line); }
+.hero-stat:last-child { border-right: none; padding-right: 0; }
+.hero-stat:not(:first-child) { padding-left: 24px; }
+.hero-stat .lbl { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--ink-faint); margin-bottom: 8px; }
+.hero-stat .val { font-family: 'Fraunces', serif; font-weight: 700; font-size: 32px; letter-spacing: -0.02em; color: var(--ink); line-height: 1; }
+.hero-stat .val .unit { font-size: 15px; color: var(--ink-dim); margin-left: 4px; }
+
+/* SECTION HEADERS */
+section { padding: 96px 0; border-bottom: 1px solid var(--line); }
+.section-head { margin-bottom: 56px; max-width: 900px; }
+.section-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.22em; color: var(--molten); margin-bottom: 16px; }
+.section-title { font-family: 'Fraunces', serif; font-weight: 800; font-size: clamp(34px, 5vw, 60px); line-height: 0.98; letter-spacing: -0.03em; margin-bottom: 16px; }
+.section-title .ital { font-style: italic; font-weight: 600; color: var(--molten); }
+.section-deck { font-family: 'Fraunces', serif; font-style: italic; font-size: 18px; line-height: 1.5; color: var(--ink-dim); max-width: 720px; }
+
+/* THE FORGE PHILOSOPHY BAND */
+.philosophy-band {
+  background: var(--bg-3);
+  border-top: 1px solid var(--line-bright);
+  border-bottom: 1px solid var(--line-bright);
+  padding: 64px 0;
+}
+.philosophy-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+  background: var(--line);
+}
+.phil-card { background: var(--bg-2); padding: 32px 28px; }
+.phil-card .num { font-family: 'JetBrains Mono', monospace; font-size: 36px; font-weight: 700; color: var(--molten); opacity: 0.4; margin-bottom: 12px; }
+.phil-card h3 { font-family: 'Fraunces', serif; font-weight: 700; font-size: 20px; margin-bottom: 10px; }
+.phil-card p { font-size: 14px; line-height: 1.55; color: var(--ink-dim); }
+
+/* PROGRAM BUCKETS */
+.programs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); }
+.program-card { background: var(--bg-2); padding: 40px 32px; position: relative; display: flex; flex-direction: column; }
+.program-card.gold { border-top: 4px solid var(--gold); }
+.program-card.sapphire { border-top: 4px solid var(--niobium); }
+.program-card.coral { border-top: 4px solid var(--molten); }
+
+.prog-tier { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.2em; margin-bottom: 12px; }
+.gold .prog-tier { color: var(--gold); }
+.sapphire .prog-tier { color: var(--niobium-soft); }
+.coral .prog-tier { color: var(--molten-soft); }
+
+.prog-element {
+  display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px;
+}
+.prog-element .e-num { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--ink-faint); }
+.prog-element .e-sym { font-family: 'Fraunces', serif; font-weight: 800; font-size: 22px; }
+.gold .prog-element .e-sym { color: var(--gold); }
+.sapphire .prog-element .e-sym { color: var(--niobium-soft); }
+.coral .prog-element .e-sym { color: var(--molten-soft); }
+
+.prog-name { font-family: 'Fraunces', serif; font-weight: 800; font-size: 30px; letter-spacing: -0.025em; line-height: 1; margin-bottom: 14px; }
+.prog-tagline { font-family: 'Fraunces', serif; font-style: italic; font-size: 16px; line-height: 1.4; color: var(--ink-dim); margin-bottom: 24px; }
+
+.prog-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px dashed var(--line-bright); }
+.prog-meta-item { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.1em; }
+.prog-meta-item strong { color: var(--ink); display: block; font-size: 13px; margin-top: 2px; }
+
+.prog-section { margin-bottom: 20px; }
+.prog-section-lbl { font-family: 'JetBrains Mono', monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--ink-faint); margin-bottom: 8px; }
+.prog-list { list-style: none; }
+.prog-list li { padding-left: 18px; position: relative; padding-bottom: 6px; font-size: 13.5px; line-height: 1.5; color: var(--ink-dim); }
+.prog-list li::before { content: '→'; position: absolute; left: 0; font-family: 'JetBrains Mono', monospace; font-weight: bold; }
+.gold .prog-list li::before { color: var(--gold); }
+.sapphire .prog-list li::before { color: var(--niobium-soft); }
+.coral .prog-list li::before { color: var(--molten-soft); }
+.prog-list li strong { color: var(--ink); font-weight: 600; }
+
+.prog-fomo {
+  background: var(--bg-3); border-left: 3px solid var(--gold);
+  padding: 14px 16px; margin-bottom: 20px;
+  font-size: 13px; line-height: 1.5; color: var(--ink);
+  font-style: italic; font-family: 'Fraunces', serif;
+}
+.gold .prog-fomo { border-left-color: var(--gold); }
+.sapphire .prog-fomo { border-left-color: var(--niobium); }
+.coral .prog-fomo { border-left-color: var(--molten); }
+.prog-fomo strong { display: block; font-family: 'JetBrains Mono', monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 0.18em; font-style: normal; margin-bottom: 6px; }
+.gold .prog-fomo strong { color: var(--gold); }
+.sapphire .prog-fomo strong { color: var(--niobium-soft); }
+.coral .prog-fomo strong { color: var(--molten-soft); }
+
+.prog-price { margin-top: auto; padding-top: 24px; border-top: 1px solid var(--line); }
+.prog-price-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+.prog-price-lbl { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--ink-faint); }
+.prog-price-val { font-family: 'Fraunces', serif; font-weight: 700; font-size: 26px; letter-spacing: -0.02em; }
+.gold .prog-price-val { color: var(--gold); }
+.sapphire .prog-price-val { color: var(--niobium-soft); }
+.coral .prog-price-val { color: var(--molten-soft); }
+.prog-price-sub { font-size: 11px; color: var(--ink-faint); font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.1em; }
+
+/* DETAILED PROGRAM */
+.detail-block { padding: 64px 0; border-bottom: 1px solid var(--line); }
+.detail-grid { display: grid; grid-template-columns: 320px 1fr; gap: 64px; }
+.detail-side { position: sticky; top: 100px; align-self: flex-start; }
+
+.detail-element {
+  display: flex; align-items: center; gap: 18px;
+  background: var(--bg-3); border: 1px solid var(--line-bright);
+  padding: 20px 24px; margin-bottom: 24px;
+}
+.detail-element .e-num-big { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-faint); }
+.detail-element .e-sym-big { font-family: 'Fraunces', serif; font-weight: 900; font-size: 48px; line-height: 0.9; }
+.gold-num { color: var(--gold); }
+.sapphire-num { color: var(--niobium-soft); }
+.coral-num { color: var(--molten-soft); }
+.detail-element .e-name-big { font-family: 'JetBrains Mono', monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-faint); margin-top: 2px; }
+
+.detail-side h3 { font-family: 'Fraunces', serif; font-weight: 800; font-size: 30px; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 12px; }
+.detail-side .audience { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--ink-faint); margin-bottom: 24px; }
+
+.detail-content h4 { font-family: 'Fraunces', serif; font-weight: 700; font-size: 21px; letter-spacing: -0.015em; margin-bottom: 12px; margin-top: 32px; }
+.detail-content h4:first-child { margin-top: 0; }
+.detail-content h4 .num { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-faint); font-weight: 500; margin-right: 8px; letter-spacing: 0.1em; }
+.detail-content p { font-size: 15px; line-height: 1.65; color: var(--ink-dim); margin-bottom: 12px; }
+.detail-content p strong { color: var(--ink); font-weight: 600; }
+
+.curriculum-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 20px 0; }
+.curr-mod { background: var(--bg-3); border: 1px solid var(--line); padding: 16px 18px; border-left: 3px solid var(--gold); }
+.sapphire-block .curr-mod { border-left-color: var(--niobium); }
+.coral-block .curr-mod { border-left-color: var(--molten); }
+.curr-mod-num { font-family: 'JetBrains Mono', monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--ink-faint); margin-bottom: 6px; }
+.curr-mod-title { font-family: 'Fraunces', serif; font-weight: 700; font-size: 16px; line-height: 1.25; margin-bottom: 6px; }
+.curr-mod-desc { font-size: 12px; line-height: 1.5; color: var(--ink-dim); }
+
+.outcome-box { background: linear-gradient(135deg, var(--bg-3), var(--bg-4)); padding: 24px 28px; margin: 24px 0; border-radius: 2px; position: relative; overflow: hidden; }
+.outcome-box::before { content: ''; position: absolute; top: 0; left: 0; bottom: 0; width: 4px; background: var(--gold); }
+.sapphire-block .outcome-box::before { background: var(--niobium); }
+.coral-block .outcome-box::before { background: var(--molten); }
+.outcome-box h5 { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--gold); margin-bottom: 12px; }
+.sapphire-block .outcome-box h5 { color: var(--niobium-soft); }
+.coral-block .outcome-box h5 { color: var(--molten-soft); }
+.outcome-box p { font-family: 'Fraunces', serif; font-style: italic; font-size: 17px; line-height: 1.5; color: var(--ink); margin-bottom: 0; }
+
+.upsell-block { background: var(--bg-3); border: 1px solid var(--line-bright); padding: 24px; margin-top: 24px; }
+.upsell-tag { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--gold); margin-bottom: 12px; }
+.sapphire-block .upsell-tag { color: var(--niobium-soft); }
+.coral-block .upsell-tag { color: var(--molten-soft); }
+.upsell-name { font-family: 'Fraunces', serif; font-weight: 700; font-size: 22px; line-height: 1.2; margin-bottom: 8px; }
+.upsell-desc { font-size: 14px; color: var(--ink-dim); line-height: 1.55; margin-bottom: 12px; }
+.upsell-price { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--gold); font-weight: 500; letter-spacing: 0.05em; }
+.sapphire-block .upsell-price { color: var(--niobium-soft); }
+.coral-block .upsell-price { color: var(--molten-soft); }
+
+/* SPEAKERS */
+.speakers-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); margin-top: 24px; }
+.speaker { background: var(--bg-3); padding: 18px 16px; }
+.speaker-role { font-family: 'JetBrains Mono', monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--gold); margin-bottom: 6px; }
+.sapphire-block .speaker-role { color: var(--niobium-soft); }
+.coral-block .speaker-role { color: var(--molten-soft); }
+.speaker-title { font-family: 'Fraunces', serif; font-weight: 700; font-size: 14px; line-height: 1.3; margin-bottom: 4px; }
+.speaker-from { font-size: 11px; color: var(--ink-faint); line-height: 1.4; }
+
+/* PRICING TABLE */
+.pricing-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.pricing-table thead th { text-align: left; font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--ink-faint); padding: 14px 16px 14px 0; border-bottom: 2px solid var(--line-bright); }
+.pricing-table tbody tr { border-bottom: 1px solid var(--line); }
+.pricing-table td { padding: 20px 16px 20px 0; vertical-align: top; }
+.pricing-table .row-name { font-family: 'Fraunces', serif; font-weight: 700; font-size: 18px; line-height: 1.2; margin-bottom: 4px; }
+.pricing-table .row-sub { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-faint); }
+.pricing-table .row-tag { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 3px 8px; border-radius: 2px; text-transform: uppercase; letter-spacing: 0.1em; }
+.tag-gold { background: rgba(212, 160, 23, 0.15); color: var(--gold); }
+.tag-sapphire { background: rgba(107, 155, 209, 0.18); color: var(--niobium-soft); }
+.tag-coral { background: rgba(232, 98, 44, 0.18); color: var(--molten-soft); }
+.price-cell { font-family: 'Fraunces', serif; font-weight: 700; font-size: 22px; letter-spacing: -0.015em; }
+
+/* LOGO LAB SECTION */
+.logo-section { background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%); }
+.logo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); margin-top: 16px; }
+.logo-tile { background: var(--bg-3); padding: 36px 24px 28px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; min-height: 300px; position: relative; }
+.logo-tile .variant-tag { position: absolute; top: 14px; left: 14px; font-family: 'JetBrains Mono', monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--ink-faint); padding: 3px 8px; border: 1px solid var(--line-bright); border-radius: 2px; }
+.logo-svg { width: 170px; height: 170px; display: flex; align-items: center; justify-content: center; margin: 16px 0; }
+.logo-wordmark { text-align: center; }
+.logo-wordmark .name { font-family: 'Fraunces', serif; font-weight: 800; font-size: 22px; letter-spacing: -0.02em; line-height: 1; color: var(--ink); }
+.logo-wordmark .name em { font-style: normal; color: var(--molten); }
+.logo-wordmark .descriptor { font-family: 'JetBrains Mono', monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--ink-faint); margin-top: 6px; }
+
+.rationale-block {
+  background: var(--bg-3); border-left: 3px solid var(--molten);
+  padding: 20px 24px; margin-top: 32px;
+}
+.rationale-block strong { display: block; font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--molten); margin-bottom: 10px; }
+.rationale-block p { font-family: 'Fraunces', serif; font-style: italic; font-size: 16px; line-height: 1.6; color: var(--ink-dim); }
+
+/* CTA */
+.cta-section { padding: 96px 0; text-align: center; }
+.cta-section h2 { font-family: 'Fraunces', serif; font-weight: 800; font-size: clamp(38px, 6vw, 72px); letter-spacing: -0.03em; line-height: 1; margin-bottom: 32px; }
+.cta-section h2 .ital { font-style: italic; font-weight: 600; color: var(--molten); }
+.cta-section p { font-family: 'Fraunces', serif; font-style: italic; font-size: 19px; color: var(--ink-dim); max-width: 640px; margin: 0 auto 40px; }
+.cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.cta-btn { display: inline-block; padding: 16px 32px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; text-decoration: none; border: 1px solid var(--line-bright); color: var(--ink); }
+.cta-btn.primary { background: var(--molten); color: var(--bg); border-color: var(--molten); }
+
+footer { padding: 48px 0; border-top: 1px solid var(--line-bright); font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--ink-faint); }
+.foot-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+
+@media (max-width: 1100px) {
+  .container { padding: 0 24px; }
+  .programs-grid { grid-template-columns: 1fr; }
+  .detail-grid { grid-template-columns: 1fr; gap: 32px; }
+  .detail-side { position: static; }
+  .hero-stats { grid-template-columns: repeat(2, 1fr); }
+  .hero-stat { padding: 20px !important; border-right: none !important; border-bottom: 1px solid var(--line); }
+  .hero-stat:nth-child(odd) { border-right: 1px solid var(--line) !important; }
+  .speakers-grid { grid-template-columns: repeat(2, 1fr); }
+  .curriculum-grid { grid-template-columns: 1fr; }
+  .logo-grid { grid-template-columns: repeat(2, 1fr); }
+  .philosophy-grid { grid-template-columns: 1fr; }
+  .nav { display: none; }
+}
+@media (max-width: 600px) {
+  .container { padding: 0 18px; }
+  .hero { padding: 56px 0 40px; }
+  section { padding: 64px 0; }
+  .speakers-grid { grid-template-columns: 1fr; }
+  .logo-grid { grid-template-columns: 1fr; }
+  .pricing-table thead { display: none; }
+  .pricing-table, .pricing-table tbody, .pricing-table tr, .pricing-table td { display: block; width: 100%; }
+  .pricing-table tr { padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .pricing-table td { padding: 4px 0; }
+  .pricing-table td::before { content: attr(data-label); font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-faint); display: block; margin-bottom: 4px; }
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="container">
+    <div class="masthead-row">
+      <div class="brand">
+        <span class="mark">41</span>
+        <span>Launchpad</span>
+        <span class="tagline">The AI Launchpad for Executive Transformation</span>
+      </div>
+      <nav class="nav">
+        <a href="#programs">Programs</a>
+        <a href="#mds">Element 41</a>
+        <a href="#leaders">Element 41-T</a>
+        <a href="#builders">Element 41-B</a>
+        <a href="#logos">Brand Marks</a>
+        <a href="#" class="cta">Apply</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-kicker">/ The Cognitive-Age Launchpad · Manufacturing · Design · Professional Services</div>
+    <h1>Raw leadership.<br><span class="ital">Launched into</span> AI-native.</h1>
+    <p class="hero-deck">
+      A launchpad turns direction and thrust into altitude — nothing else really matters. 41 Launchpad takes raw expertise — yours, your tier-two leaders', your builders' — and turns it into AI-native capability. Three furnaces. Three different metals. One launchpad.
+    </p>
+
+    <div class="element-card">
+      <div class="element-num">
+        <div class="element-symbol">41</div>
+        <div class="element-name">Nb</div>
+      </div>
+      <div class="element-divider"></div>
+      <div class="element-desc">Niobium. Atomic number 41. A rare transition metal used to create high-strength, superconducting alloys — added in small amounts to make steel structurally stronger without changing its character.</div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="lbl">Furnaces</div><div class="val">3<span class="unit">tiers</span></div></div>
+      <div class="hero-stat"><div class="lbl">Starting Price</div><div class="val">₹7,500</div></div>
+      <div class="hero-stat"><div class="lbl">Cohort Size</div><div class="val">15–50</div></div>
+      <div class="hero-stat"><div class="lbl">Format</div><div class="val">Hybrid</div></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="philosophy-band">
+  <div class="container">
+    <div class="section-head" style="margin-bottom: 32px;">
+      <div class="section-num">/ The Launchpad Philosophy</div>
+      <h2 class="section-title" style="font-size: clamp(28px, 4vw, 44px);">Why a <span class="ital">launchpad</span>, not an academy.</h2>
+    </div>
+    <div class="philosophy-grid">
+      <div class="phil-card">
+        <div class="num">01</div>
+        <h3>We don't replace. We alloy.</h3>
+        <p>Niobium doesn't replace steel — a small amount makes the whole structure stronger without changing what it fundamentally is. We don't ask leaders to abandon their expertise. We alloy it with AI fluency.</p>
+      </div>
+      <div class="phil-card">
+        <div class="num">02</div>
+        <h3>Point, then ignite.</h3>
+        <p>A launchpad doesn't nudge a problem sideways — it points, ignites, and commits. Our cohorts are intensive by design: short, hot, transformative.</p>
+      </div>
+      <div class="phil-card">
+        <div class="num">03</div>
+        <h3>What comes out is load-bearing.</h3>
+        <p>A launchpad doesn't fly the mission — the payload does. Leaders from 41 Launchpad carry AI transformations inside their own organizations — they don't just learn, they become the structural support for what's built next.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="programs">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-num">/ 01 — Three Furnaces</div>
+      <h2 class="section-title">Different metal. <span class="ital">Different heat.</span></h2>
+      <p class="section-deck">Each program is named as an Element 41 alloy — a different formulation for a different audience, all forged from the same core process.</p>
+    </div>
+
+    <div class="programs-grid">
+
+      <!-- MD / FOUNDER PROGRAM -->
+      <div class="program-card gold">
+        <div class="prog-tier">/ Furnace 01 · For MDs &amp; Founders</div>
+        <div class="prog-element"><span class="e-num">Element</span><span class="e-sym">41</span></div>
+        <div class="prog-name">The Founder's Forge</div>
+        <div class="prog-tagline">"Cast your entire company into an AI-native structure — starting at the top."</div>
+
+        <div class="prog-meta">
+          <div class="prog-meta-item">Duration<strong>1 day</strong></div>
+          <div class="prog-meta-item">Format<strong>Offline · Boardroom</strong></div>
+          <div class="prog-meta-item">Cohort<strong>15–20 MDs</strong></div>
+          <div class="prog-meta-item">Industries<strong>Mfg · Design · CA · Mktg</strong></div>
+        </div>
+
+        <div class="prog-section">
+          <div class="prog-section-lbl">What you cast by end of day</div>
+          <ul class="prog-list">
+            <li><strong>The 90-day Alloy Plan</strong> — your org's AI-native transformation roadmap</li>
+            <li><strong>AI-Native Org Chart</strong> — who owns what, starting Monday</li>
+            <li><strong>The Tier-Two Mandate</strong> — what you'll send your VPs to learn next</li>
+            <li>Govt-stamped Element 41 certificate</li>
+          </ul>
+        </div>
+
+        <div class="prog-fomo">
+          <strong>The Opportunity</strong>
+          Every week you wait, your competitors' tier-two leaders get one cohort closer to running an AI-native function you don't have. This is the one day that sets the direction for everyone underneath you.
+        </div>
+
+        <div class="prog-price">
+          <div class="prog-price-row"><div><div class="prog-price-lbl">Flagship</div><div class="prog-price-val">₹7,500</div></div><div class="prog-price-sub">/ founder · 1-day cohort</div></div>
+        </div>
+      </div>
+
+      <!-- TIER-TWO LEADERS PROGRAM -->
+      <div class="program-card sapphire">
+        <div class="prog-tier">/ Furnace 02 · For Senior Leaders (Tier 2)</div>
+        <div class="prog-element"><span class="e-num">Element</span><span class="e-sym">41-T</span></div>
+        <div class="prog-name">The Alloy Track</div>
+        <div class="prog-tagline">"Become the structural steel your founder is counting on — train the org from inside."</div>
+
+        <div class="prog-meta">
+          <div class="prog-meta-item">Duration<strong>5 + 1 days</strong></div>
+          <div class="prog-meta-item">Format<strong>Online + 1 Offline</strong></div>
+          <div class="prog-meta-item">Cohort<strong>30–40 leaders</strong></div>
+          <div class="prog-meta-item">Functions<strong>Mktg · Sales · Ops</strong></div>
+        </div>
+
+        <div class="prog-section">
+          <div class="prog-section-lbl">What you cast by end of cohort</div>
+          <ul class="prog-list">
+            <li><strong>3 deployed AI workflows</strong> in your function, with before/after numbers</li>
+            <li><strong>The Founder Report</strong> — proof you can present to your MD</li>
+            <li><strong>Function-specific Element 41-T certification</strong></li>
+            <li>Access to the cross-company Tier-Two Alloy Network</li>
+          </ul>
+        </div>
+
+        <div class="prog-fomo">
+          <strong>The Opportunity</strong>
+          Your founder just sat through The Founder's Forge and is now expecting someone in your function to make AI real. Be the leader who already has the plan when they ask.
+        </div>
+
+        <div class="prog-price">
+          <div class="prog-price-row"><div><div class="prog-price-lbl">Flagship</div><div class="prog-price-val">₹18,000</div></div><div class="prog-price-sub">/ leader · 5+1 day cohort</div></div>
+        </div>
+      </div>
+
+      <!-- ENGINEERS / BUILDERS PROGRAM -->
+      <div class="program-card coral">
+        <div class="prog-tier">/ Furnace 03 · For Engineers, PMs &amp; Designers</div>
+        <div class="prog-element"><span class="e-num">Element</span><span class="e-sym">41-B</span></div>
+        <div class="prog-name">The Builder's Cast</div>
+        <div class="prog-tagline">"Ship 5 AI-native products. Walk out with a GitHub that gets you hired."</div>
+
+        <div class="prog-meta">
+          <div class="prog-meta-item">Duration<strong>12 weeks</strong></div>
+          <div class="prog-meta-item">Format<strong>Live · Online</strong></div>
+          <div class="prog-meta-item">Cohort<strong>60 builders</strong></div>
+          <div class="prog-meta-item">Roles<strong>Eng · PM · Design</strong></div>
+        </div>
+
+        <div class="prog-section">
+          <div class="prog-section-lbl">What you cast by end of cohort</div>
+          <ul class="prog-list">
+            <li><strong>5 shipped AI projects</strong> on your GitHub via vibe coding</li>
+            <li><strong>10 mock interviews</strong> with hiring engineers</li>
+            <li><strong>Placement support</strong> at AI-first companies</li>
+            <li>Lifetime alumni Discord + referral network</li>
+          </ul>
+        </div>
+
+        <div class="prog-fomo">
+          <strong>The Opportunity</strong>
+          Indian AI-first companies are hiring 5,000+ builders in 2026 at 2-3× IT-services packages. The portfolio you cast in 90 days defines the next 5 years of your career.
+        </div>
+
+        <div class="prog-price">
+          <div class="prog-price-row"><div><div class="prog-price-lbl">Flagship</div><div class="prog-price-val">₹45,000</div></div><div class="prog-price-sub">/ builder · 12-week cohort</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ELEMENT 41 DEEP DIVE -->
+<section id="mds" class="detail-block">
+  <div class="container">
+    <div class="detail-grid">
+      <div class="detail-side">
+        <div class="detail-element">
+          <div><div class="e-num-big">41</div><div class="e-sym-big gold-num">41</div><div class="e-name-big">Nb · Niobium</div></div>
+        </div>
+        <h3>The Founder's Forge</h3>
+        <div class="audience">For MDs &amp; Founders</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-faint);letter-spacing:0.1em;line-height:1.8;">
+          ₹7,500 · 1-day boardroom<br>
+          15–20 MDs per cohort<br>
+          Quarterly in Pune, Kolhapur,<br>Bengaluru, Mumbai
+        </div>
+      </div>
+
+      <div class="detail-content">
+        <h4><span class="num">/ 01</span>Who this is for</h4>
+        <p>MDs and founders running manufacturing plants, interior design firms, CA practices, and marketing agencies who feel their organization is one step behind where AI is heading, and want a clear casting process to turn their entire company AI-native within 90 days — starting with themselves.</p>
+
+        <h4><span class="num">/ 02</span>The casting process, hour by hour</h4>
+        <div class="curriculum-grid">
+          <div class="curr-mod"><div class="curr-mod-num">Hour 1–2</div><div class="curr-mod-title">The Heat: Why Now</div><div class="curr-mod-desc">What's actually changing in your industry's value chain — manufacturing, design, accounting, marketing — with named, dated examples.</div></div>
+          <div class="curr-mod"><div class="curr-mod-num">Hour 3–4</div><div class="curr-mod-title">Live Cast: One Real Workflow</div><div class="curr-mod-desc">Pick one task from your actual business. Build the AI workflow live, in the room, with you.</div></div>
+          <div class="curr-mod"><div class="curr-mod-num">Hour 5–6</div><div class="curr-mod-title">The AI-Native Org Chart</div><div class="curr-mod-desc">Map who in your company owns AI for each function — and what their first 30 days look like.</div></div>
+          <div class="curr-mod"><div class="curr-mod-num">Hour 7–8</div><div class="curr-mod-title">The 90-Day Alloy Plan</div><div class="curr-mod-desc">Walk out with a written, sequenced, costed transformation roadmap — signed by you.</div></div>
+        </div>
+
+        <h4><span class="num">/ 03</span>Who's in the room</h4>
+        <div class="speakers-grid">
+          <div class="speaker"><div class="speaker-role">Anchor</div><div class="speaker-title">Manufacturing MD</div><div class="speaker-from">Listed plant that's already gone AI-native</div></div>
+          <div class="speaker"><div class="speaker-role">Guest</div><div class="speaker-title">CA Practice Owner</div><div class="speaker-from">AI in audit, compliance, and client advisory</div></div>
+          <div class="speaker"><div class="speaker-role">Guest</div><div class="speaker-title">Senior Interior Designer</div><div class="speaker-from">AI in moodboards, BoQs, client presentation decks</div></div>
+          <div class="speaker"><div class="speaker-role">Faculty</div><div class="speaker-title">AI Practitioner</div><div class="speaker-from">Leads the live-cast session — IIT/IIM/AI startup background</div></div>
+        </div>
+
+        <div class="outcome-box">
+          <h5>Outcome guarantee</h5>
+          <p>If you don't leave with a written 90-day Alloy Plan signed by you and reviewed by faculty, the fee is refunded — no questions, no friction.</p>
+        </div>
+
+        <div class="upsell-block">
+          <div class="upsell-tag">/ Upsell · The Forge Retainer</div>
+          <div class="upsell-name">41 Launchpad Founder's Circle</div>
+          <div class="upsell-desc">After the 1-day forge: a 90-day private advisory engagement with two 1:1 strategy sessions, your Alloy Plan reviewed monthly, and access to the Founder's Circle WhatsApp. Limited to 8 MDs per quarter.</div>
+          <div class="upsell-price">₹10,000 · 90 days</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ELEMENT 41-T DEEP DIVE -->
+<section id="leaders" class="detail-block sapphire-block">
+  <div class="container">
+    <div class="detail-grid">
+      <div class="detail-side">
+        <div class="detail-element">
+          <div><div class="e-num-big">41-T</div><div class="e-sym-big sapphire-num">Nb⁺</div><div class="e-name-big">Niobium Alloy</div></div>
+        </div>
+        <h3>The Alloy Track</h3>
+        <div class="audience">For VPs &amp; Senior Leaders</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-faint);letter-spacing:0.1em;line-height:1.8;">
+          ₹18,000 · 5+1 days<br>
+          30–40 leaders per cohort<br>
+          Live evening online +<br>1 Saturday offline meetup
+        </div>
+      </div>
+
+      <div class="detail-content">
+        <h4><span class="num">/ 01</span>Who this is for</h4>
+        <p>VPs and senior directors heading Marketing, Sales, or Operations — the tier-two layer that a founder relies on to actually execute the 90-day Alloy Plan. Typically 8–15 years of experience, working inside companies where the MD has set the direction but the function-level playbook doesn't exist yet. The leader who wants to be the structural support the transformation needs.</p>
+
+        <h4><span class="num">/ 02</span>The 5+1 day alloy structure</h4>
+        <div class="curriculum-grid">
+          <div class="curr-mod"><div class="curr-mod-num">Day 1 Evening</div><div class="curr-mod-title">Reading the Alloy Plan</div><div class="curr-mod-desc">Understand what your MD committed to at The Founder's Forge — and your role in delivering it.</div></div>
+          <div class="curr-mod"><div class="curr-mod-num">Day 2 Evening</div><div class="curr-mod-title">Function-Specific Lab</div><div class="curr-mod-desc">Split into Marketing AI · Sales AI · Operations AI tracks. Real tools, real workflows.</div></div>
+          <div class="curr-mod"><div class="curr-mod-num">Day 3 Evening</div><div class="curr-mod-title">Build Your Stack</div><div class="curr-mod-desc">Assemble the 3 AI tools you'll deploy in your function this month.</div></div>
+          <div class="curr-mod"><div class="curr-mod-num">Day 4 Evening</div><div class="curr-mod-title">The Founder Report</div><div class="curr-mod-desc">Build the before/after numbers deck you'll present back to your MD.</div></div>
+          <div class="curr-mod"><div class="curr-mod-num">Day 5 Evening</div><div class="curr-mod-title">Team Enablement</div><div class="curr-mod-desc">Train your own 10-person team in 1 day. The replicable playbook.</div></div>
+          <div class="curr-mod"><div class="curr-mod-num">Saturday Offline</div><div class="curr-mod-title">Demo Day + Network</div><div class="curr-mod-desc">Present your built workflow. Meet 40 peer leaders from other Founder's Forge alumni companies.</div></div>
+        </div>
+
+        <h4><span class="num">/ 03</span>Speakers across the 6 sessions</h4>
+        <div class="speakers-grid">
+          <div class="speaker"><div class="speaker-role">Marketing</div><div class="speaker-title">CMO / VP Marketing</div><div class="speaker-from">AI-fied campaigns at a known brand</div></div>
+          <div class="speaker"><div class="speaker-role">Sales</div><div class="speaker-title">VP Sales</div><div class="speaker-from">Industrial / B2B AI for prospecting + RFQ</div></div>
+          <div class="speaker"><div class="speaker-role">Operations</div><div class="speaker-title">VP Operations</div><div class="speaker-from">Plant or service ops with predictive maintenance</div></div>
+          <div class="speaker"><div class="speaker-role">Design / CA</div><div class="speaker-title">Studio Principal / Senior CA</div><div class="speaker-from">AI for client-facing deliverables and advisory</div></div>
+        </div>
+
+        <div class="outcome-box">
+          <h5>Outcome guarantee</h5>
+          <p>By the end of the 6th day, you have three deployed AI workflows in your function with measurable before/after numbers — ready for the Founder Report. If not, we extend your cohort access at no cost.</p>
+        </div>
+
+        <div class="upsell-block">
+          <div class="upsell-tag">/ Upsell · Function Deep-Dives</div>
+          <div class="upsell-name">41 Launchpad Masterclasses</div>
+          <div class="upsell-desc">3-hour deep dives in specific tools — AI for Demand Gen · AI for B2B Sales Workflows · AI for Predictive Maintenance · AI for Client Advisory. Stand-alone or bundled.</div>
+          <div class="upsell-price">₹3,500 / masterclass · ₹10,000 / 3-pack</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ELEMENT 41-B DEEP DIVE -->
+<section id="builders" class="detail-block coral-block">
+  <div class="container">
+    <div class="detail-grid">
+      <div class="detail-side">
+        <div class="detail-element">
+          <div><div class="e-num-big">41-B</div><div class="e-sym-big coral-num">Nb*</div><div class="e-name-big">Niobium Cast</div></div>
+        </div>
+        <h3>The Builder's Cast</h3>
+        <div class="audience">For Engineers, PMs &amp; Designers</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-faint);letter-spacing:0.1em;line-height:1.8;">
+          ₹45,000 · 12 weeks · Online<br>
+          60 builders per cohort<br>
+          Pay-after-placement option<br>
+          Mock interview add-ons available
+        </div>
+      </div>
+
+      <div class="detail-content">
+        <h4><span class="num">/ 01</span>Who this is for</h4>
+        <p>Engineers, product managers, and designers — often from IT services companies like TCS, Wipro, Infosys, Cognizant — who want to become AI-native builders. Typically 2–6 years' experience, looking to ship a real portfolio using vibe coding (Cursor, Claude Code, v0, Lovable) rather than just learning theory. The builder who wants proof of skill, not another certificate.</p>
+
+        <h4><span class="num">/ 02</span>What you cast in 12 weeks</h4>
+        <div class="curriculum-grid">
+          <div class="curr-mod"><div class="curr-mod-num">Weeks 1–2</div><div class="curr-mod-title">AI-Native Foundations</div><div class="curr-mod-desc">LLMs, prompting, agentic workflows, vibe coding with Cursor / Claude / v0. Real, not theory.</div></div>
+          <div class="curr-mod"><div class="curr-mod-num">Weeks 3–4</div><div class="curr-mod-title">Project 1 — Internal Tool</div><div class="curr-mod-desc">Build, ship, deploy. Add to GitHub. First commit + README.</div></div>
+          <div class="curr-mod"><div class="curr-mod-num">Weeks 5–6</div><div class="curr-mod-title">Project 2 — AI Agent</div><div class="curr-mod-desc">Multi-step agent for a real workflow. Public demo. Hosted live.</div></div>
+          <div class="curr-mod"><div class="curr-mod-num">Weeks 7–8</div><div class="curr-mod-title">Project 3 — Full SaaS MVP</div><div class="curr-mod-desc">Frontend + backend + AI. Stripe wired. Real users.</div></div>
+          <div class="curr-mod"><div class="curr-mod-num">Weeks 9–10</div><div class="curr-mod-title">Project 4–5 + Polish</div><div class="curr-mod-desc">Two focused builds aligned to your target role. Portfolio site shipped.</div></div>
+          <div class="curr-mod"><div class="curr-mod-num">Weeks 11–12</div><div class="curr-mod-title">Interview Sprint</div><div class="curr-mod-desc">10 mock interviews. Resume + LinkedIn rebuild. Placement intros.</div></div>
+        </div>
+
+        <h4><span class="num">/ 03</span>The mentors who actually built things</h4>
+        <div class="speakers-grid">
+          <div class="speaker"><div class="speaker-role">Mentor</div><div class="speaker-title">AI Engineer · FAANG / AI Startup</div><div class="speaker-from">Code reviews + architecture sessions</div></div>
+          <div class="speaker"><div class="speaker-role">Mentor</div><div class="speaker-title">Founder · AI Startup</div><div class="speaker-from">What hiring managers actually look for</div></div>
+          <div class="speaker"><div class="speaker-role">Coach</div><div class="speaker-title">Placement Specialist</div><div class="speaker-from">Resume, interview, salary negotiation 1:1s</div></div>
+          <div class="speaker"><div class="speaker-role">Speakers</div><div class="speaker-title">5+ Career Switchers</div><div class="speaker-from">IT services → AI-first companies</div></div>
+        </div>
+
+        <div class="outcome-box">
+          <h5>The 41 Launchpad promise</h5>
+          <p>5 shipped projects on GitHub, 10 mock interviews completed, intros to 15+ AI-first companies. Pay-after-placement option available — you only pay the balance once you land a role at ₹12L+ CTC.</p>
+        </div>
+
+        <div class="upsell-block">
+          <div class="upsell-tag">/ Add-On · Interview Booster</div>
+          <div class="upsell-name">Single Mock Interview</div>
+          <div class="upsell-desc">Need extra practice before an important interview? Book a single 90-minute mock with a senior engineer. Full feedback report. Available to alumni and non-alumni alike.</div>
+          <div class="upsell-price">₹2,000 · 1 mock interview</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- PRICING TABLE -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-num">/ 02 — Pricing</div>
+      <h2 class="section-title">Three furnaces. <span class="ital">One price sheet.</span></h2>
+      <p class="section-deck">Founding-cohort prices. Subject to revision after the first three batches.</p>
+    </div>
+
+    <table class="pricing-table">
+      <thead>
+        <tr><th style="width:30%">Program</th><th style="width:18%">Format</th><th style="width:30%">Price · Flagship</th><th style="width:22%">Upsell / Add-on</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="Program"><div class="row-tag tag-gold">/ Element 41</div><div class="row-name" style="margin-top:8px">The Founder's Forge</div><div class="row-sub">1-day boardroom · 15–20 MDs</div></td>
+          <td data-label="Format">Offline · Pune / Kolhapur · Quarterly</td>
+          <td data-label="Price"><div class="price-cell" style="color:var(--gold)">₹7,500</div><div class="row-sub" style="margin-top:4px">per MD · ₹6,000 early-bird</div></td>
+          <td data-label="Upsell"><strong style="color:var(--gold)">Founder's Circle</strong><div class="row-sub" style="margin-top:4px">₹10,000 · 90-day advisory</div></td>
+        </tr>
+        <tr>
+          <td data-label="Program"><div class="row-tag tag-sapphire">/ Element 41-T</div><div class="row-name" style="margin-top:8px">The Alloy Track</div><div class="row-sub">5+1 days · 30–40 leaders</div></td>
+          <td data-label="Format">5 days online (evenings) + 1 Saturday offline · Monthly</td>
+          <td data-label="Price"><div class="price-cell" style="color:var(--niobium-soft)">₹18,000</div><div class="row-sub" style="margin-top:4px">per leader · ₹14,000 early-bird</div></td>
+          <td data-label="Upsell"><strong style="color:var(--niobium-soft)">Function Masterclasses</strong><div class="row-sub" style="margin-top:4px">₹3,500 each · ₹10,000 3-pack</div></td>
+        </tr>
+        <tr>
+          <td data-label="Program"><div class="row-tag tag-coral">/ Element 41-B</div><div class="row-name" style="margin-top:8px">The Builder's Cast</div><div class="row-sub">12 weeks · 60 builders</div></td>
+          <td data-label="Format">Live online · Discord cohort · Bi-monthly</td>
+          <td data-label="Price"><div class="price-cell" style="color:var(--molten-soft)">₹45,000</div><div class="row-sub" style="margin-top:4px">pay-after-placement option available</div></td>
+          <td data-label="Upsell"><strong style="color:var(--molten-soft)">Mock Interview</strong><div class="row-sub" style="margin-top:4px">₹2,000 each · ₹8,000 5-pack</div></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="margin-top: 48px; background: var(--bg-3); border-left: 3px solid var(--molten); padding: 24px 28px;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--molten); margin-bottom: 12px;">Year-one revenue math, conservative</div>
+      <div style="font-family: 'Fraunces', serif; font-style: italic; font-size: 17px; line-height: 1.6; color: var(--ink-dim);">
+        4 Founder's Forge cohorts × 18 MDs × ₹7,500 = <strong style="color:var(--gold)">₹5.4L</strong> &nbsp;·&nbsp; 6 Alloy Track cohorts × 35 × ₹18,000 = <strong style="color:var(--niobium-soft)">₹37.8L</strong> &nbsp;·&nbsp; 4 Builder's Cast cohorts × 50 × ₹42,000 avg = <strong style="color:var(--molten-soft)">₹84L</strong>. Plus mock interview add-ons, Founder's Circle retainers, and Function Masterclasses. Realistic year-one revenue band: <strong style="color:var(--ink)">₹1.5–2.5 Cr</strong>.
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- LOGO LAB -->
+<section id="logos" class="logo-section">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-num">/ 03 — Brand Mark Exploration</div>
+      <h2 class="section-title">Four ways to draw <span class="ital">41.</span></h2>
+      <p class="section-deck">Each direction leans on a different part of the narrative — the AI Easter egg, the foundry/metallurgy motif, or both fused together.</p>
+    </div>
+
+    <div class="logo-grid">
+
+      <!-- LOGO 1: The Negative Space AI -->
+      <div class="logo-tile">
+        <span class="variant-tag">/ Negative-Space AI</span>
+        <div class="logo-svg">
+          <svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+            <g transform="translate(90,90)">
+              <!-- The "4" built so its open triangle reads as an "A", the "1" reads as an "I" -->
+              <g fill="none" stroke="#e8622c" stroke-width="9" stroke-linecap="square" stroke-linejoin="miter">
+                <!-- 4 shape -->
+                <path d="M -18,-50 L -50,10 L 6,10"/>
+                <line x1="-18" y1="-50" x2="-18" y2="50"/>
+              </g>
+              <!-- 1 shape -->
+              <g stroke="#f2ece2" stroke-width="9" stroke-linecap="square">
+                <line x1="38" y1="-50" x2="38" y2="50"/>
+                <line x1="28" y1="-40" x2="38" y2="-50"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="logo-wordmark">
+          <div class="name">41<em>Launchpad</em></div>
+          <div class="descriptor">The AI Easter Egg</div>
+        </div>
+      </div>
+
+      <!-- LOGO 2: Foundry Crucible -->
+      <div class="logo-tile">
+        <span class="variant-tag">/ Crucible Mark</span>
+        <div class="logo-svg">
+          <svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+            <g transform="translate(90,95)">
+              <!-- crucible vessel -->
+              <path d="M -38,-20 L -30,30 Q -28,40 0,40 Q 28,40 30,30 L 38,-20 Z" fill="none" stroke="#e8622c" stroke-width="4"/>
+              <!-- molten fill -->
+              <path d="M -32,2 L -28,28 Q -26,34 0,34 Q 26,34 28,28 L 32,2 Z" fill="#e8622c" opacity="0.85"/>
+              <!-- handles -->
+              <path d="M -38,-14 L -50,-14 L -50,-2 L -38,-2" fill="none" stroke="#e8622c" stroke-width="3"/>
+              <path d="M 38,-14 L 50,-14 L 50,-2 L 38,-2" fill="none" stroke="#e8622c" stroke-width="3"/>
+              <!-- 41 floating above molten surface -->
+              <text x="0" y="-30" text-anchor="middle" font-family="JetBrains Mono" font-size="26" font-weight="700" fill="#f2ece2">41</text>
+            </g>
+          </svg>
+        </div>
+        <div class="logo-wordmark">
+          <div class="name">41<em>Launchpad</em></div>
+          <div class="descriptor">Molten · Cast · Forged</div>
+        </div>
+      </div>
+
+      <!-- LOGO 3: Periodic Table Element -->
+      <div class="logo-tile">
+        <span class="variant-tag">/ Element Tile</span>
+        <div class="logo-svg">
+          <svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+            <g transform="translate(90,90)">
+              <rect x="-55" y="-55" width="110" height="110" fill="none" stroke="#6b9bd1" stroke-width="3"/>
+              <text x="-44" y="-32" font-family="JetBrains Mono" font-size="16" font-weight="500" fill="#6b9bd1">41</text>
+              <text x="0" y="10" text-anchor="middle" font-family="Fraunces" font-weight="800" font-size="46" fill="#f2ece2">Nb</text>
+              <text x="0" y="38" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#6b9bd1">NIOBIUM</text>
+            </g>
+          </svg>
+        </div>
+        <div class="logo-wordmark">
+          <div class="name">41<em>Launchpad</em></div>
+          <div class="descriptor">Periodic · Precise · Rare</div>
+        </div>
+      </div>
+
+      <!-- LOGO 4: Anvil + Spark -->
+      <div class="logo-tile">
+        <span class="variant-tag">/ Anvil &amp; Spark</span>
+        <div class="logo-svg">
+          <svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+            <g transform="translate(90,95)">
+              <!-- anvil silhouette -->
+              <path d="M -42,18 L -42,28 L 42,28 L 42,18 L 22,18 L 22,2 L 38,-10 L 38,-18 L -10,-18 L -10,2 L -42,2 Z" fill="#e8622c"/>
+              <!-- 41 cut into the anvil body as negative space -->
+              <text x="2" y="14" text-anchor="middle" font-family="JetBrains Mono" font-size="20" font-weight="800" fill="#0b0a09">41</text>
+              <!-- sparks -->
+              <g stroke="#f2ece2" stroke-width="2" stroke-linecap="round">
+                <line x1="30" y1="-22" x2="38" y2="-32"/>
+                <line x1="40" y1="-16" x2="50" y2="-20"/>
+                <line x1="36" y1="-6" x2="46" y2="-6"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="logo-wordmark">
+          <div class="name">41<em>Launchpad</em></div>
+          <div class="descriptor">Strike · Spark · Shape</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="rationale-block">
+      <strong>How to choose between these four</strong>
+      <p>The Negative-Space AI mark is the most "clever" and works best on a small favicon or app icon where the eye does the decoding. The Crucible Mark is the most premium and editorial — best for the website hero and certificates. The Element Tile is the most literal homage to "Element 41" and works beautifully as a stamp or seal on completion certificates. The Anvil &amp; Spark is the most kinetic and energetic — strongest for social media and marketing collateral aimed at the Builder's Cast audience. My recommendation: use the Crucible Mark as the primary logo, and the Element Tile as the certificate seal across all three programs.</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="cta-section">
+  <div class="container">
+    <h2>Pick your <span class="ital">furnace.</span></h2>
+    <p>One process. Three different metals. The forge is open.</p>
+    <div class="cta-buttons">
+      <a href="#" class="cta-btn primary">Apply for the founding cohort</a>
+      <a href="#" class="cta-btn">Refer a leader · ₹2,000 credit</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-row">
+      <span>41 Launchpad · Founding Prospectus · June 2026</span>
+      <span>The AI Launchpad for Executive Transformation</span>
+      <span style="color: var(--molten);">41 = Nb = AI · Launched, not assembled</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
